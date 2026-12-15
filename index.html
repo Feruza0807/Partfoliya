@@ -417,6 +417,24 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 }
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}.mq{overflow-x:auto}.show-track{transition:none}.dots button.on i{animation:none;transform:scaleX(1)}}
 
+/* DIPLOM — 3D, suzib turadigan rasm */
+.tl-item.has-photo{display:grid;grid-template-columns:1fr 230px;gap:26px;align-items:center}
+.tl-photo{border:none;background:none;padding:0;cursor:zoom-in;perspective:900px;position:relative;justify-self:center;width:100%}
+.tl-photo-in{display:block;position:relative;border-radius:14px;overflow:hidden;transform:rotateY(-14deg) rotateX(5deg);transform-style:preserve-3d;box-shadow:-18px 24px 40px -18px rgba(0,0,0,.9),0 0 0 2px rgba(217,178,106,.55),0 0 40px -6px rgba(217,178,106,.35);animation:dfloat 5.5s ease-in-out infinite;transition:transform .5s}
+.tl-photo-in img{width:100%;height:auto;display:block}
+.tl-photo-in::after{content:"";position:absolute;top:0;bottom:0;left:-80%;width:50%;background:linear-gradient(100deg,transparent,rgba(255,246,214,.55),transparent);transform:skewX(-18deg);animation:dshine 4.5s ease-in-out infinite}
+.tl-photo:hover .tl-photo-in{animation-play-state:paused;transform:rotateY(0) rotateX(0) scale(1.04)}
+.tl-photo-tag{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);z-index:3;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1d1406;background:var(--gold-grad);padding:6px 13px;border-radius:20px;white-space:nowrap;box-shadow:0 8px 20px -6px rgba(0,0,0,.8)}
+@keyframes dfloat{0%,100%{transform:rotateY(-14deg) rotateX(5deg) translateY(0)}50%{transform:rotateY(-8deg) rotateX(2deg) translateY(-10px)}}
+@keyframes dshine{0%,55%{left:-80%}85%,100%{left:140%}}
+.arch-in img{animation:kb 16s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media (max-width:640px){
+  .tl-item.has-photo{grid-template-columns:1fr;gap:22px}
+  .tl-photo{width:72%;margin:0 auto 8px}
+}
+@media (prefers-reduced-motion:reduce){.tl-photo-in,.tl-photo-in::after,.arch-in img{animation:none}}
+
 @media print{.bg-layer,.bg-pattern,nav,.marquee,.top-btn,#dust,.aurora,.progress{display:none}body{background:#fff;color:#000}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -689,7 +707,7 @@ const TIMELINE = [
    desc:{uz:"Ingliz tilidan B2 daraja (umumiy ball 56) hamda O‘zbek tili va adabiyot fanidan A daraja — 100% natija (67.64 ball).",
          en:"English at level B2 (overall score 56) and grade A in Uzbek Language and Literature — a 100% result (67.64 points)."},
    tags:["English — B2","Ona tili — A · 100%"]},
-  {date:{uz:"2023 — 2025",en:"2023 — 2025"},
+  {img:"litsey-diplomi", date:{uz:"2023 — 2025",en:"2023 — 2025"},
    title:{uz:"Akademik litsey o‘quvchisi",en:"Academic lyceum student"},
    org:{uz:"«Xorijiy til va adabiyoti» yo‘nalishi",en:"Foreign Language and Literature track"},
    desc:{uz:"Litseyga 111.1 ball bilan 3-o‘rinda qabul qilindim. Til va adabiyotga bo‘lgan qiziqishim aynan shu yerda mustahkamlandi.",
@@ -726,6 +744,10 @@ const ORG = {
 
 /* d = saralash uchun sana (YYYY-MM-DD); dt = ko'rsatiladigan sana */
 const CERTS = [
+  {id:"litsey-diplomi", cat:"edu", opt:true, d:"2025-06-30", dt:{uz:"2025",en:"2025"}, place:{uz:"Diplom",en:"Diploma"},
+   org:{uz:"Akademik litsey · «Xorijiy til va adabiyoti»",en:"Academic lyceum · Foreign Language & Literature"},
+   t:{uz:"Akademik litsey diplomi",en:"Academic lyceum diploma"},
+   x:{uz:"«Xorijiy til va adabiyoti» yo‘nalishi bo‘yicha akademik litseyni tamomlaganlik haqidagi diplom (2023–2025). Litseyga 111.1 ball bilan 3-o‘rinda qabul qilingan edim.",en:"Diploma of graduation from the academic lyceum, Foreign Language and Literature track (2023–2025). I was admitted with 111.1 points, ranking 3rd."}},
   {id:"milliy-ingliz", cat:"nat", d:"2025-01-24", dt:"24.01.2025", place:"B2", org:ORG.bmba,
    t:{uz:"Ingliz tili — B2 (milliy sertifikat)",en:"English — B2 (national certificate)"},
    x:{uz:"Chet tilini bilish darajasi to‘g‘risidagi sertifikat. Tinglab tushunish — 58, O‘qish — 69, Yozish — 49, Gapirish — 49; umumiy ball — 56. Amal qilish muddati: 23.01.2027. № 25BBA1305123OF.",en:"Certificate of foreign language proficiency. Listening 58, Reading 69, Writing 49, Speaking 49; overall score 56. Valid until 23.01.2027. No. 25BBA1305123OF."}},
@@ -844,7 +866,7 @@ const CERTS = [
 
 CERTS.sort((a,b)=> b.d.localeCompare(a.d));
 
-const FEATURED = ["zakovat-megamind","zakovat-brainx","grand-prize","tashakkurnoma","ehtirom-yorligi","justice-code"];
+const FEATURED = ["zakovat-megamind","zakovat-brainx","litsey-diplomi","grand-prize","tashakkurnoma","ehtirom-yorligi","justice-code"];
 
 const BOOKS = [
   {t:"Oltin zanglamas", a:"Shuhrat", c:"oltin-zanglamas"},
@@ -902,7 +924,7 @@ const rcls = () => booted ? "reveal in" : "reveal";
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* Milliy sertifikat rasmi hali qo'shilmagan bo'lsa — ko'rinmaydi; rasm qo'shilsa o'zi chiqadi */
-const missing = new Set(CERTS.filter(c=>c.cat==="nat").map(c=>c.id));
+const missing = new Set(CERTS.filter(c=>c.cat==="nat" || c.opt).map(c=>c.id));
 const visible = () => CERTS.filter(c=>!missing.has(c.id));
 let rerenderQueued = false;
 [...missing].forEach(id=>{
@@ -941,14 +963,18 @@ function renderChips(){
 
 function renderTimeline(){
   $("timeline").innerHTML = TIMELINE.map((i,k)=>`
-    <div class="card tl-item spot${i.now?" now":""} ${rcls()}" style="--d:${k*80}ms">
+    <div class="card tl-item spot${i.now?" now":""}${i.img && !missing.has(i.img)?" has-photo":""} ${rcls()}" style="--d:${k*80}ms">
       <span class="mk"></span>
-      <div class="tl-date label">${L(i.date)}</div>
-      <h4>${L(i.title)}</h4>
-      <div class="org">${L(i.org)}</div>
-      <p>${L(i.desc)}</p>
-      <div class="tl-tags">${i.tags.map(t=>`<span>${tagText(t)}</span>`).join("")}</div>
+      <div class="tl-text">
+        <div class="tl-date label">${L(i.date)}</div>
+        <h4>${L(i.title)}</h4>
+        <div class="org">${L(i.org)}</div>
+        <p>${L(i.desc)}</p>
+        <div class="tl-tags">${i.tags.map(t=>`<span>${tagText(t)}</span>`).join("")}</div>
+      </div>
+      ${i.img && !missing.has(i.img) ? `<button type="button" class="tl-photo" data-c="${i.img}" aria-label="${L(byId(i.img).t)}"><span class="tl-photo-in"><img src="${thumb(i.img)}" alt="${L(byId(i.img).t)}" loading="lazy"></span><span class="tl-photo-tag">${L(byId(i.img).place)} ⤢</span></button>` : ""}
     </div>`).join("");
+  $("timeline").querySelectorAll(".tl-photo").forEach(b=>b.addEventListener("click", ()=>openLb([byId(b.dataset.c)], 0)));
 }
 
 function renderResults(){
@@ -973,7 +999,7 @@ let showI = 0, showList = [];
 const pauseFlags = new Set();
 function setPause(k, on){ on ? pauseFlags.add(k) : pauseFlags.delete(k); $("show").classList.toggle("paused", pauseFlags.size>0); }
 function renderShow(){
-  showList = FEATURED.map(byId).filter(Boolean);
+  showList = FEATURED.map(byId).filter(c=>c && !missing.has(c.id));
   $("showTrack").innerHTML = showList.map((c,i)=>`
     <div class="slide" data-i="${i}">
       <div class="frame sheen" data-i="${i}"><img src="${thumb(c.id)}" alt="${L(c.t)}" style="aspect-ratio:${ar(c.id)}"${i>1?' loading="lazy"':""}>
