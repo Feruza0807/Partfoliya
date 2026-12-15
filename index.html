@@ -470,7 +470,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .pc-auth{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);margin-bottom:18px}
 .pc-auth b{display:block;font-size:14.5px}
 .pc-auth span{display:block;font-size:13px;color:var(--sky)}
-.pc-ava{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 30%;border:2px solid var(--gold);flex-shrink:0}
+.pc-ava{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center;border:2px solid var(--gold);flex-shrink:0}
 .abs-tabs{display:flex;gap:6px;margin-bottom:12px}
 .abs-tabs button{font-size:11.5px;font-weight:700;letter-spacing:.08em;padding:8px 14px;border-radius:20px;border:1px solid var(--line-strong);background:var(--chip-bg);color:var(--muted);cursor:pointer;min-height:36px}
 .abs-tabs button.on{background:var(--gold-grad);color:#1d1406;border-color:transparent}
@@ -514,7 +514,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .say.playing{background:var(--gold);animation:pulse 1.2s infinite}
 .say.playing svg{stroke:#1d1406}
 .no-tts .say{display:none}
-.idcard .ava{display:block;width:96px;height:96px;border-radius:50%;margin:6px auto 14px;object-fit:cover;object-position:center 30%;border:2px solid var(--gold);box-shadow:0 0 0 6px rgba(217,178,106,.1),0 14px 30px -12px rgba(0,0,0,.8)}
+.idcard .ava{display:block;width:96px;height:96px;border-radius:50%;margin:6px auto 14px;object-fit:cover;object-position:center;border:2px solid var(--gold);box-shadow:0 0 0 6px rgba(217,178,106,.1),0 14px 30px -12px rgba(0,0,0,.8)}
 @media (max-width:1100px){.pairs-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:1020px){.rs-grid{grid-template-columns:1fr}}
 
@@ -597,6 +597,18 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 }
 @media (max-width:400px){.nav-in{gap:8px}.logo{font-size:19px;gap:7px}.lang button{padding:6px 8px}.theme-btn,.menu-btn{width:40px;height:40px}}
 @media (prefers-reduced-motion:reduce){.bg-layer::before,.bg-layer::after,.bg-orb{animation:none}}
+/* HERO PORTRET — toza ramka (namunadagidek) */
+.portrait-wrap{position:relative;width:min(370px,100%)}
+.portrait-wrap::before{content:"";position:absolute;inset:-3px;border-radius:28px;background:linear-gradient(150deg,rgba(217,178,106,.6),transparent 42%,transparent 62%,rgba(143,179,232,.35));filter:blur(18px);opacity:.7}
+.portrait{position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;border:1px solid var(--line-strong);background:linear-gradient(170deg,#1b2242,#0d1122);box-shadow:0 40px 80px -42px rgba(0,0,0,.8)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:1;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.portrait:hover img{transform:scale(1.035)}}
+.portrait .mono{position:absolute;inset:0;display:grid;place-items:center}
+.portrait .ini{font-family:var(--serif);font-weight:700;font-size:96px;line-height:1}
+.pframe{position:absolute;inset:12px;z-index:2;border:1px solid rgba(239,213,157,.65);border-radius:15px;pointer-events:none}
+@media (max-width:1020px){.portrait-wrap{width:min(300px,74vw);margin:0 auto 26px}}
+@media (max-width:380px){.portrait-wrap{width:min(250px,72vw)}}
+
 @media print{.bg-layer,.bg-pattern,nav,.marquee,.top-btn,#dust,.aurora,.progress{display:none}body{background:#fff;color:#000}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -646,24 +658,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
       </div>
     </div>
     <div class="hero-visual reveal">
-      <div class="arch-wrap">
-        <svg class="seal-ring" viewBox="0 0 300 300" aria-hidden="true">
-          <defs><path id="sealPath" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs>
-          <circle cx="150" cy="150" r="146" fill="none" stroke="rgba(217,178,106,.28)"/>
-          <circle cx="150" cy="150" r="112" fill="none" stroke="rgba(217,178,106,.18)" stroke-dasharray="2 6"/>
-          <text fill="#d9b26a" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" letter-spacing="3"><textPath href="#sealPath" textLength="800">NAVOIY DAVLAT UNIVERSITETI ✦ FILOLOGIYA ✦ INGLIZ TILI ✦ OLIMOVA FERUZA ✦</textPath></text>
-        </svg>
-        <div class="arch"><div class="arch-in">
-          <div class="mono">
-            <svg class="star8" viewBox="0 0 40 40" fill="none" stroke="#d9b26a" stroke-width="1.2"><path d="M10 10h20v20H10z"/><path d="M20 5.9 34.1 20 20 34.1 5.9 20z"/><circle cx="20" cy="20" r="3" fill="#efd59d" stroke="none"/></svg>
-            <div class="ini gold-text">FO</div>
-            <div class="cap" data-k="photo_cap"></div>
-          </div>
+      <div class="portrait-wrap">
+        <div class="portrait">
+          <div class="mono"><div class="ini gold-text">FO</div></div>
           <img src="assets/profile.jpg" alt="Olimova Feruza" onerror="this.remove()">
-        </div></div>
-        <div class="fbadge b1"><i>EN</i><span data-k="hb1"></span></div>
-        <div class="fbadge b2"><i>1</i><span data-k="hb2"></span></div>
-        <div class="fbadge b3"><i>A</i><span data-k="hb3"></span></div>
+          <span class="pframe"></span>
+        </div>
       </div>
     </div>
   </div>
@@ -680,7 +680,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   <div class="sec-head reveal"><span class="ghost">I</span><div class="kicker"><span class="label" data-k="nav_about"></span></div><h2 class="sec" data-k="about_title"></h2></div>
   <div class="about-grid">
     <div class="card idcard spot reveal">
-      <img class="ava" src="assets/profile.jpg" alt="Olimova Feruza" onerror="this.remove()">
+      <img class="ava" src="assets/avatar.jpg" alt="Olimova Feruza" onerror="this.remove()">
       <div class="ttl label" data-k="idcard_ttl"></div>
       <div class="idrow"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></div><div><div class="k label" data-k="f_uni"></div><div class="v" data-k="f_uni_v"></div></div></div>
       <div class="idrow"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></div><div><div class="k label" data-k="f_fac"></div><div class="v" data-k="f_fac_v"></div></div></div>
@@ -713,7 +713,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="pc-top"><span class="label" data-k="rs_kicker"></span><span class="pc-seal">✦</span></div>
       <h3 class="pc-title">Comparative Analysis of Segmental and Suprasegmental Units in English and Uzbek Languages</h3>
       <div class="pc-alt">Ingliz va o‘zbek tillarida segmental va suprasegmental birliklarning qiyosiy tahlili</div>
-      <div class="pc-auth"><img class="pc-ava" src="assets/profile.jpg" alt="Olimova Feruza" onerror="this.remove()"><div><b>Olimova Feruza Olim qizi</b><span data-k="rs_advisor"></span></div></div>
+      <div class="pc-auth"><img class="pc-ava" src="assets/avatar.jpg" alt="Olimova Feruza" onerror="this.remove()"><div><b>Olimova Feruza Olim qizi</b><span data-k="rs_advisor"></span></div></div>
       <div class="abs-tabs" id="absTabs"><button type="button" data-a="en">EN</button><button type="button" data-a="uz">UZ</button><button type="button" data-a="ru">RU</button></div>
       <p class="pc-abs" id="absText"></p>
       <div class="chips kw" id="kwChips"></div>
