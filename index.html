@@ -644,6 +644,44 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 :root[data-theme="light"] .tl-photo-in{box-shadow:-18px 24px 40px -18px rgba(30,70,140,.5),0 0 0 2px rgba(47,111,214,.45),0 0 40px -6px rgba(47,111,214,.3)}
 :root[data-theme="light"] .strip{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(220,235,255,.4),rgba(255,255,255,.5))}
 
+/* MILLIY SERTIFIKATLAR */
+.nat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:34px}
+.nat{padding:24px 24px 20px;display:flex;flex-direction:column;background:var(--card-deep);border-color:var(--line-strong);overflow:hidden}
+.nat::after{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:12px;pointer-events:none}
+.nat-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:10px}
+.nat-kind{color:var(--gold);margin-bottom:6px}
+.nat h3{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.05;margin-bottom:5px}
+.nat-org{font-size:12.5px;color:var(--sky);line-height:1.35}
+.nat .ring{margin:0;flex-shrink:0}
+.nat.in .ring .fg{stroke-dashoffset:var(--t)}
+.nat-badge{width:92px;height:92px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;border:5px solid var(--gold);font-family:var(--serif);font-weight:700;font-size:36px;line-height:1}
+.nat-score{font-size:14px;color:var(--muted);margin-bottom:12px}
+.nat-score b{font-family:var(--serif);font-size:28px;color:var(--text);margin-right:4px}
+.nat-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;font-size:13.5px}
+.nr{display:flex;align-items:baseline;gap:8px}
+.nr span{color:var(--text-2)}
+.nr i{flex:1;min-width:14px;border-bottom:1px dotted var(--line-strong);transform:translateY(-4px)}
+.nr b{font-weight:700;color:var(--gold-soft)}
+.nat-foot{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--faint);padding-top:12px;border-top:1px dashed var(--line);margin-top:auto;margin-bottom:14px}
+.nat-foot b{color:var(--muted);font-weight:600}
+.nat-actions{display:flex;gap:10px;flex-wrap:wrap}
+.nat-actions .btn{padding:11px 18px;font-size:13.5px}
+.res-lab{color:var(--gold);margin-bottom:12px}
+#resGrid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}
+@media (max-width:860px){.nat-grid{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .nat{padding:20px 16px 16px}
+  .nat h3{font-size:26px}
+  .nat-badge{width:76px;height:76px;font-size:30px;border-width:4px}
+  .nat-rows{font-size:13px}
+  .nat-actions .btn{flex:1 1 auto}
+}
+/* telefonda surat matndan keyin, pastroqda */
+@media (max-width:1020px){
+  .hero-visual{order:2}
+  .portrait-wrap{width:min(340px,84vw);margin:36px auto 0}
+}
+
 @media print{.bg-layer,.bg-pattern,nav,.marquee,.top-btn,#dust,.aurora,.progress{display:none}body{background:#fff;color:#000}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -715,7 +753,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   <div class="sec-head reveal"><span class="ghost">I</span><div class="kicker"><span class="label" data-k="nav_about"></span></div><h2 class="sec" data-k="about_title"></h2></div>
   <div class="about-grid">
     <div class="card idcard spot reveal">
-      <img class="ava" src="assets/avatar.jpg" alt="Olimova Feruza" onerror="this.remove()">
+      
       <div class="ttl label" data-k="idcard_ttl"></div>
       <div class="idrow"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></div><div><div class="k label" data-k="f_uni"></div><div class="v" data-k="f_uni_v"></div></div></div>
       <div class="idrow"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></div><div><div class="k label" data-k="f_fac"></div><div class="v" data-k="f_fac_v"></div></div></div>
@@ -738,6 +776,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 
 <section id="results"><div class="wrap">
   <div class="sec-head reveal"><span class="ghost">III</span><div class="kicker"><span class="label" data-k="nav_results"></span></div><h2 class="sec" data-k="results_title"></h2><p class="sec-sub" data-k="results_sub"></p></div>
+  <div class="nat-grid" id="natGrid"></div>
+  <div class="res-lab label reveal" data-k="res_adm"></div>
   <div class="res-grid" id="resGrid"></div>
 </div></section>
 
@@ -748,7 +788,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="pc-top"><span class="label" data-k="rs_kicker"></span><span class="pc-seal">✦</span></div>
       <h3 class="pc-title">Comparative Analysis of Segmental and Suprasegmental Units in English and Uzbek Languages</h3>
       <div class="pc-alt">Ingliz va o‘zbek tillarida segmental va suprasegmental birliklarning qiyosiy tahlili</div>
-      <div class="pc-auth"><img class="pc-ava" src="assets/avatar.jpg" alt="Olimova Feruza" onerror="this.remove()"><div><b>Olimova Feruza Olim qizi</b><span data-k="rs_advisor"></span></div></div>
+      <div class="pc-auth"><div><b>Olimova Feruza Olim qizi</b><span data-k="rs_advisor"></span></div></div>
       <div class="abs-tabs" id="absTabs"><button type="button" data-a="en">EN</button><button type="button" data-a="uz">UZ</button><button type="button" data-a="ru">RU</button></div>
       <p class="pc-abs" id="absText"></p>
       <div class="chips kw" id="kwChips"></div>
@@ -1291,6 +1331,51 @@ $("themeBtn").addEventListener("click", ()=>{
   syncThemeUI();
 });
 
+/* ---------- milliy sertifikatlar ---------- */
+Object.assign(T.uz,{
+  results_title:"Milliy sertifikatlar",
+  results_sub:"Bilim va malakalarni baholash agentligi tomonidan berilgan 4 ta milliy sertifikat — ballar bo‘limlar kesimida. Haqiqiyligini rasmiy sertifikat.uzbmb.uz saytida tekshirish mumkin.",
+  res_adm:"Kirish ballari", nat_org:"Bilim va malakalarni baholash agentligi",
+  nat_lang:"Chet tilini bilish darajasi", nat_subj:"Umumta’lim fanini bilish darajasi",
+  issued:"Berilgan", valid:"Amal qiladi", verify:"Haqiqiyligini tekshirish ↗", overall:"umumiy ball", pts:"ball"
+});
+Object.assign(T.en,{
+  results_title:"National certificates",
+  results_sub:"Four national certificates issued by the Agency for Assessment of Knowledge and Competences — scores by section. They can be verified on the official sertifikat.uzbmb.uz website.",
+  res_adm:"Admission scores", nat_org:"Agency for Assessment of Knowledge and Competences",
+  nat_lang:"Foreign language proficiency", nat_subj:"General subject proficiency",
+  issued:"Issued", valid:"Valid until", verify:"Verify authenticity ↗", overall:"overall score", pts:"points"
+});
+const NAT = [
+  {id:"milliy-ingliz", lang:true, subj:{uz:"Ingliz tili",en:"English"}, grade:"B2", score:"56", date:"24.01.2025", valid:"23.01.2027", no:"25BBA1305123OF",
+   rows:[[{uz:"Tinglab tushunish",en:"Listening"},"58"],[{uz:"O‘qish",en:"Reading"},"69"],[{uz:"Yozish",en:"Writing"},"49"],[{uz:"Gapirish",en:"Speaking"},"49"]]},
+  {id:"milliy-ona-tili", subj:{uz:"O‘zbek tili va adabiyot",en:"Uzbek language & literature"}, grade:"A", score:"67.64", pct:100, date:"22.01.2025", valid:"21.01.2028", no:"UZ25 223020",
+   rows:[[{uz:"Tilshunoslik nazariyasi",en:"Linguistic theory"},"20.423"],[{uz:"Adabiyot nazariyasi va adabiyot tarixi",en:"Literary theory & history"},"8.51"],[{uz:"O‘qish savodxonligi",en:"Reading literacy"},"20.423"],[{uz:"Lingvistik va badiiy tahlil",en:"Linguistic & literary analysis"},"20.423"],[{uz:"Test natijasi",en:"Test result"},"69.78"],[{uz:"Yozma savodxonlik",en:"Written literacy"},"65.5"]]},
+  {id:"milliy-tarix", subj:{uz:"Tarix",en:"History"}, grade:"B", score:"55.87", pct:85.95, date:"04.06.2025", valid:"03.06.2028", no:"UZ25 413767",
+   rows:[[{uz:"Qadimgi davr",en:"Ancient period"},"4.298"],[{uz:"O‘rta asrlar davri",en:"Middle Ages"},"21.488"],[{uz:"Yangi davr",en:"Modern period"},"17.191"],[{uz:"Eng yangi davr",en:"Contemporary period"},"12.893"]]},
+  {id:"milliy-matematika", subj:{uz:"Matematika",en:"Mathematics"}, grade:"C", score:"49.62", pct:76.34, date:"04.06.2025", valid:"03.06.2028", no:"UZ25 411229",
+   rows:[[{uz:"Algebra va matematik analiz asoslari",en:"Algebra & foundations of analysis"},"33.08"],[{uz:"Geometriya",en:"Geometry"},"16.54"]]}
+];
+function renderNat(){
+  const t = T[lang], C = 276.46;
+  $("natGrid").innerHTML = NAT.map((n,i)=>{
+    const grade = n.pct !== undefined
+      ? `<div class="ring"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44" style="--c:${C};--t:${(C*(1-n.pct/100)).toFixed(2)}"/></svg><div class="g gold-text">${n.grade}</div></div>`
+      : `<div class="nat-badge"><span class="gold-text">${n.grade}</span></div>`;
+    const score = n.lang ? `<b>${n.score}</b> ${t.overall}` : `<b>${n.score}</b> ${t.pts} · ${n.pct}%`;
+    const has = !missing.has(n.id);
+    return `<div class="card nat spot ${rcls()}" style="--d:${i*80}ms">
+      <div class="nat-head"><div><div class="nat-kind label">${n.lang ? t.nat_lang : t.nat_subj}</div><h3>${L(n.subj)}</h3><div class="nat-org">${t.nat_org}</div></div>${grade}</div>
+      <div class="nat-score">${score}</div>
+      <div class="nat-rows">${n.rows.map(r=>`<div class="nr"><span>${L(r[0])}</span><i></i><b>${r[1]}</b></div>`).join("")}</div>
+      <div class="nat-foot"><span>${t.issued}: <b>${n.date}</b></span><span>${t.valid}: <b>${n.valid}</b></span><span>№ <b>${n.no}</b></span></div>
+      <div class="nat-actions">${has ? `<button class="btn btn-primary" type="button" data-c="${n.id}">${t.view_cert}</button>` : ""}<a class="btn btn-ghost" href="https://sertifikat.uzbmb.uz" target="_blank" rel="noopener">${t.verify}</a></div>
+    </div>`;
+  }).join("");
+  const list = visible().filter(c=>c.cat==="nat");
+  $("natGrid").querySelectorAll("button[data-c]").forEach(b=>b.addEventListener("click", ()=>openLb(list, list.findIndex(c=>c.id===b.dataset.c))));
+}
+
 /* ---------- render ---------- */
 function applyText(){
   document.documentElement.lang = lang;
@@ -1301,7 +1386,7 @@ function applyText(){
     if(el.hasAttribute("data-html")) el.innerHTML = txt; else el.textContent = txt;
   });
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.lang===lang));
-  renderChips(); renderTimeline(); renderResults(); renderShow(); renderBooks();
+  renderChips(); renderTimeline(); renderNat(); renderResults(); renderShow(); renderBooks();
   renderFilters(); renderCerts(); renderStrip(); renderContact(); renderResearch(); renderMenu(); syncThemeUI();
   if($("lb").classList.contains("open")) showLb();
   observeReveals();
@@ -1332,7 +1417,7 @@ function renderTimeline(){
 function renderResults(){
   const nat = visible().filter(c=>c.cat==="nat");
   const C = 276.46;
-  $("resGrid").innerHTML = RESULTS.map((r,i)=>{
+  $("resGrid").innerHTML = RESULTS.filter(r=>!r.c).map((r,i)=>{
     const p = PCT[r.c];
     const click = r.c && !missing.has(r.c);
     const top = p !== undefined
