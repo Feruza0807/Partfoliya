@@ -100,7 +100,7 @@ body.menu-open .mnav{opacity:1;visibility:visible;transform:none}
 .aurora span:nth-child(3){width:340px;height:340px;background:rgba(214,143,166,.2);top:35%;left:38%;animation-duration:34s}
 @keyframes drift{to{transform:translate(60px,40px) scale(1.12)}}
 .hero>.wrap{position:relative;z-index:1;width:100%}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .badge{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:500;color:var(--gold-soft);background:rgba(217,178,106,.08);border:1px solid var(--line-strong);padding:7px 15px;border-radius:30px;margin-bottom:24px}
 .badge .pulse{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulse 2.4s infinite;flex-shrink:0}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,178,106,.55)}70%{box-shadow:0 0 0 9px rgba(217,178,106,0)}100%{box-shadow:0 0 0 0 rgba(217,178,106,0)}}
@@ -598,7 +598,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 @media (max-width:400px){.nav-in{gap:8px}.logo{font-size:19px;gap:7px}.lang button{padding:6px 8px}.theme-btn,.menu-btn{width:40px;height:40px}}
 @media (prefers-reduced-motion:reduce){.bg-layer::before,.bg-layer::after,.bg-orb{animation:none}}
 /* HERO PORTRET — toza ramka (namunadagidek) */
-.portrait-wrap{position:relative;width:min(370px,100%)}
+.portrait-wrap{position:relative;width:min(440px,100%)}
 .portrait-wrap::before{content:"";position:absolute;inset:-3px;border-radius:28px;background:linear-gradient(150deg,rgba(217,178,106,.6),transparent 42%,transparent 62%,rgba(143,179,232,.35));filter:blur(18px);opacity:.7}
 .portrait{position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;border:1px solid var(--line-strong);background:linear-gradient(170deg,#1b2242,#0d1122);box-shadow:0 40px 80px -42px rgba(0,0,0,.8)}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:1;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
@@ -606,8 +606,19 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .portrait .mono{position:absolute;inset:0;display:grid;place-items:center}
 .portrait .ini{font-family:var(--serif);font-weight:700;font-size:96px;line-height:1}
 .pframe{position:absolute;inset:12px;z-index:2;border:1px solid rgba(239,213,157,.65);border-radius:15px;pointer-events:none}
-@media (max-width:1020px){.portrait-wrap{width:min(300px,74vw);margin:0 auto 26px}}
-@media (max-width:380px){.portrait-wrap{width:min(250px,72vw)}}
+@media (max-width:1020px){.portrait-wrap{width:min(380px,88vw);margin:0 auto 28px}}
+@media (max-width:380px){.portrait-wrap{width:86vw}}
+
+/* TEZLIK — telefonda silliq, qotmasdan ishlashi uchun */
+.mq-track,.show-track{will-change:transform}
+.card,.hstat,.contact-box,.cc-cat,.slide{backdrop-filter:none;-webkit-backdrop-filter:none}
+@media (max-width:860px),(hover:none){
+  .bg-layer::before,.bg-layer::after,.bg-orb{animation:none;will-change:auto}
+  .aurora,#dust{display:none}
+  .card.spot::before,.sheen::after{display:none}
+  .reveal.in{animation-duration:.55s}
+  nav.top{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+}
 
 @media print{.bg-layer,.bg-pattern,nav,.marquee,.top-btn,#dust,.aurora,.progress{display:none}body{background:#fff;color:#000}.reveal{opacity:1;transform:none}}
 </style>
@@ -1101,6 +1112,7 @@ const byId = id => CERTS.find(c=>c.id===id);
 const $ = id => document.getElementById(id);
 const thumb = id => `assets/thumbs/${id}.jpg`;
 const full = id => `assets/certs/${id}.jpg`;
+const mini = id => `assets/mini/${id}.jpg`;
 const dateText = c => c.dt ? L(c.dt) : "";
 const tagText = t => lang==="en" && TAG_EN[t] ? TAG_EN[t] : t;
 const rcls = () => booted ? "reveal in" : "reveal";
@@ -1416,7 +1428,7 @@ function renderCerts(){
 function renderStrip(){
   const list = visible(), half = Math.ceil(list.length/2);
   [list.slice(0,half), list.slice(half)].forEach((row,k)=>{
-    const items = row.map((c,j)=>`<button type="button" class="mq-item" data-id="${c.id}" aria-label="${L(c.t)}"><img src="${thumb(c.id)}" alt="" loading="${j<8?"eager":"lazy"}" decoding="async" style="aspect-ratio:${ar(c.id)}"></button>`).join("");
+    const items = row.map((c,j)=>`<button type="button" class="mq-item" data-id="${c.id}" aria-label="${L(c.t)}"><img src="${mini(c.id)}" alt="" loading="${(k===0&&j<5)?"eager":"lazy"}" decoding="async" style="aspect-ratio:${ar(c.id)}"></button>`).join("");
     const tr = $("mq"+(k+1)).querySelector(".mq-track");
     tr.innerHTML = items + items;
     tr.style.setProperty("--dur", Math.max(30, row.length*4.6) + "s");
@@ -1559,7 +1571,7 @@ if(!reduce){
 
 /* hero: oltin zarrachalar */
 (function dust(){
-  const c = $("dust"); if(!c || reduce) return;
+  const c = $("dust"); if(!c || reduce || innerWidth < 860 || matchMedia("(hover:none)").matches) return;
   const ctx = c.getContext("2d"); const dpr = Math.min(2, devicePixelRatio || 1);
   let w = 0, h = 0, raf = 0, run = true; const ps = [];
   const size = ()=>{ w = c.clientWidth; h = c.clientHeight; c.width = w*dpr; c.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); };
